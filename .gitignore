@@ -1,0 +1,38 @@
+# MCUXpresso for VS Code local SDK symlink and build output folder
+__repo__
+debug/
+build/
+
+# CMake / Ninja / compiler outputs
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+Makefile
+*.ninja
+.ninja_log
+.ninja_deps
+*.o
+*.obj
+*.d
+*.elf
+*.axf
+*.bin
+*.hex
+*.srec
+*.map
+*.lst
+*.a
+*.lib
+
+# IDE / editor local caches and logs
+.mcuxpresso/
+mcuxpresso-extension.log
+*.launch
+.cache/
+.history/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
