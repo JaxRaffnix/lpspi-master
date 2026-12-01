@@ -12,13 +12,13 @@ The register values use a 26 MHz REFIN, R counter = 1, and no reference doubler 
 | Register | Word |
 | --- | --- |
 | R5 | `0x00580005` |
-| R4 | `0x009D003C` |
+| R4 | `0x009D0034` |
 | R3 | `0x008004B3` |
 | R2 | `0x00004E42` |
 | R1 | `0x08008069` |
 | R0 | `0x00398028` |
 
-These settings assume a positive phase-detector polarity, a 2.5 mA charge-pump current compatible with the external loop filter, and +5 dBm RF output power. Change the register fields if the loop-filter design or desired output power differs.
++These settings assume a positive phase-detector polarity, a 2.5 mA charge-pump current compatible with the external loop filter, and +2 dBm RF output power. Change the register fields if the loop-filter design or desired output power differs. See [PLL_SETTINGS.md](PLL_SETTINGS.md) and [adf4351_settings.json](adf4351_settings.json) for the settings-to-register-word generator and editable PLL parameters.
 
 ## Running the demo
 Connect the 26 MHz TCXO to ADF4351 REFIN, provide the ADF4351 supply and external loop filter, and ensure CE is enabled by the board's independent circuitry. Connect the FRDM-MCXN236 and ADF4351 grounds.
