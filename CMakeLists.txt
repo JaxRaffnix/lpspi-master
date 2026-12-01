@@ -17,7 +17,8 @@ include(${SdkRootDirPath}/CMakeLists.txt)
 include(${board}/board_files.cmake)
 
 mcux_add_source(
-    SOURCES lpspi_polling_b2b_transfer_master.c
+    # SOURCES lpspi_polling_b2b_transfer_master.c
+    SOURCES main.c
 )
 
 mcux_add_include(
