@@ -27,7 +27,7 @@ typedef struct
 
 static const adf4351_register_t adf4351InitSequence[] = {
     {5U, 0x00580005U},
-    {4U, 0x009D003CU},
+    {4U, 0x009D0034U},
     {3U, 0x008004B3U},
     {2U, 0x00004E42U},
     {1U, 0x08008069U},
@@ -86,7 +86,7 @@ int main(void)
     LPSPI_MasterInit(EXAMPLE_LPSPI_MASTER_BASEADDR, &masterConfig, srcClock_Hz);
 
     PRINTF("Programming ADF4351 for 1.500 GHz (26 MHz REFIN).\r\n");
-    PRINTF("Assumes PCS0 drives LE, positive phase-detector polarity, 2.5 mA charge pump, and +5 dBm RF output.\r\n");
+    PRINTF("Assumes PCS0 drives LE, positive phase-detector polarity, 2.5 mA charge pump, and +2 dBm RF output.\r\n");
 
     for (i = 0U; i < (uint32_t)(sizeof(adf4351InitSequence) / sizeof(adf4351InitSequence[0])); i++)
     {
