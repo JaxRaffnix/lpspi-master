@@ -6,8 +6,9 @@
       "request": "launch",
       "cwd": "${workspaceFolder}",
       "executable": {
-        "elf": ""
+        "elf": "${workspaceFolder}/debug/frdmmcxn236_lpspi_polling_b2b_transfer_master.elf"
       },
+      "probeType": "LinkServer",
       "stopAtSymbol": "main",
       "probeSerialNumber": "",
       "isAttach": false,
@@ -18,7 +19,9 @@
         "set non-stop off"
       ],
       "gdbServerConfigs": {
-        "linkserver": {},
+        "linkserver": {
+          "device": "MCXN236:FRDM-MCXN236"
+        },
         "segger": {},
         "pemicro": {}
       },

@@ -7,7 +7,7 @@ PCS0 is assumed to connect to the ADF4351 LE input. PCS0 is active low, so it go
 
 ## PLL configuration
 
-The register values use a 26 MHz REFIN, R counter = 1, and no reference doubler or divide-by-2, giving a 26 MHz PFD. The VCO runs at 3 GHz with the RF output divider set to /2, producing 1.5 GHz. The N divider is 115 + 5/13 (MOD = 13), giving a 2 MHz channel step.
+The register values use a 26 MHz REFIN, R counter = 1, and no reference doubler or divide-by-2, giving a 26 MHz PFD. The VCO runs at 3.2 GHz with the RF output divider set to /2, producing 1.6 GHz. The N divider is 123 + 1/13 (MOD = 13), giving a 2 MHz channel step.
 
 | Register | Word |
 | --- | --- |
@@ -16,7 +16,7 @@ The register values use a 26 MHz REFIN, R counter = 1, and no reference doubler 
 | R3 | `0x008004B3` |
 | R2 | `0x00004E42` |
 | R1 | `0x08008069` |
-| R0 | `0x00398028` |
+| R0 | `0x003D8008` |
 
 +These settings assume a positive phase-detector polarity, a 2.5 mA charge-pump current compatible with the external loop filter, and +2 dBm RF output power. Change the register fields if the loop-filter design or desired output power differs. See [PLL_SETTINGS.md](PLL_SETTINGS.md) and [adf4351_settings.json](adf4351_settings.json) for the settings-to-register-word generator and editable PLL parameters.
 
@@ -71,3 +71,7 @@ The LE-to-PCS0 connection is an assumption of this example. PCS0 must drive LE l
 
 
 
+
+
+## test:
+i have probed the data ouut pin. for many clock cycles it is high, then following sequence: low, high, low, high. each one is the same length. is that the expected behavior?

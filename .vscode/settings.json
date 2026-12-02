@@ -10,7 +10,7 @@
   "cmake.useCMakePresets": "always",
   "cmake.buildTask": true,
   "cmake.skipConfigureIfCachePresent": true,
-  "cmake.sourceDirectory": "${workspaceFolder}/",
+  "cmake.sourceDirectory": "${workspaceFolder}",
   "cmake.environment": {
     "PATH": "${command:mcuxpresso.pathWithVenv}",
     "ARMGCC_DIR": "${command:mcuxpresso.toolchainPath}"

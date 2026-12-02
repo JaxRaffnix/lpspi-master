@@ -30,6 +30,6 @@ The supplied JSON settings produce the current firmware sequence:
 | R3 | `0x008004B3` | Preserved clock-divider/CSR template. |
 | R2 | `0x00004E42` | 26 MHz PFD, R counter 1, positive polarity, 2.50 mA charge-pump setting. |
 | R1 | `0x08008069` | 8/9 prescaler, phase 1, MOD 13. |
-| R0 | `0x00398028` | INT 115, FRAC 5; VCO 3 GHz and RF output 1.5 GHz. |
+| R0 | `0x003D8008` | INT 123, FRAC 1; VCO 3.2 GHz and RF output 1.6 GHz. |
 
-The generated R words are sent MSB first over SPI. SPI transfer completion only confirms that the MCU sent the bits; it does not confirm ADF4351 lock or RF output. Measure the actual RF level with suitable equipment. Also verify the selected PFD, output frequency, reference quality, loop filter, and board connections against the ADF4351 datasheet and your hardware design.
+The generated R words are sent MSB first over SPI. The firmware uses SPI mode 0 (SCK idles low, DATA changes on falling edges, and the ADF4351 samples on rising edges). LE is asserted low during each 32-bit word and rises to latch it. SPI transfer completion only confirms that the MCU sent the bits; it does not confirm ADF4351 lock or RF output. Measure the actual RF level with suitable equipment. Also verify the selected PFD, output frequency, reference quality, loop filter, and board connections against the ADF4351 datasheet and your hardware design.

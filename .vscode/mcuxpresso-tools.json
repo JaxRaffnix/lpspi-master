@@ -1,14 +1,15 @@
 {
-  "projectName": "frdmmcxn236_lpspi_polling_b2b_transfer_master",
-  "projectType": "sdk-v2-repository",
-  "version": "1.1",
+  "version": "26.10.1",
+  "toolchainPath": "${userHome}/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-mingw-w64-x86_64-arm-none-eabi",
+  "linkedProjects": [],
+  "trustZoneType": "none",
+  "multicoreType": "none",
+  "projectType": "sdk-v2-freestanding",
   "sdk": {
-    "version": "26.09.00",
     "path": "${userHome}/SDKs/frdm_mcxn236",
+    "version": "26.9.0",
     "boardId": "frdmmcxn236",
     "deviceId": "MCXN236",
-    "coreId": "cm33_core0",
-    "partId": "MCXN236VDF"
-  },
-  "buildProvider": "west"
+    "coreId": "cm33_core0"
+  }
 }
