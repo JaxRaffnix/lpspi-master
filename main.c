@@ -7,7 +7,9 @@
 
 #include "fsl_device_registers.h"
 #include "fsl_debug_console.h"
+#include "fsl_gpio.h"
 #include "fsl_lpspi.h"
+#include "fsl_port.h"
 #include "board.h"
 #include "app.h"
 
@@ -15,6 +17,10 @@
  * Definitions
  ******************************************************************************/
 #define TRANSFER_BAUDRATE 500000U /*! Transfer baudrate - 500k */
+#define ADF4351_MUXOUT_GPIO GPIO1
+#define ADF4351_MUXOUT_PIN  4U
+#define PLL_LOCK_GPIO       GPIO1
+#define PLL_LOCK_PIN        5U
 
 /*******************************************************************************
  * Variables
@@ -31,13 +37,14 @@ static const adf4351_register_t adf4351InitSequence[] = {
     {3U, 0x008004B3U},
     {2U, 0x00004E42U},
     {1U, 0x08008069U},
-    {0U, 0x00398028U},
+    {0U, 0x003D8008U},
 };
 
 /*******************************************************************************
  * Prototypes
  ******************************************************************************/
 static status_t ADF4351_WriteRegister(uint32_t value);
+static void ADF4351_InitStatusInputs(void);
 
 /*******************************************************************************
  * Code
@@ -55,14 +62,37 @@ static status_t ADF4351_WriteRegister(uint32_t value)
     transfer.txData      = txData;
     transfer.rxData      = NULL;
     transfer.dataSize    = (uint32_t)sizeof(txData);
-    transfer.configFlags = EXAMPLE_LPSPI_MASTER_PCS_FOR_TRANSFER;
+    transfer.configFlags = EXAMPLE_LPSPI_MASTER_PCS_FOR_TRANSFER | kLPSPI_MasterPcsContinuous;
 
     return LPSPI_MasterTransferBlocking(EXAMPLE_LPSPI_MASTER_BASEADDR, &transfer);
+}
+
+static void ADF4351_InitStatusInputs(void)
+{
+    const port_pin_config_t inputPinConfig = {
+        kPORT_PullDisable,
+        kPORT_LowPullResistor,
+        kPORT_FastSlewRate,
+        kPORT_PassiveFilterDisable,
+        kPORT_OpenDrainDisable,
+        kPORT_LowDriveStrength,
+        kPORT_MuxAlt0,
+        kPORT_InputBufferEnable,
+        kPORT_InputNormal,
+        kPORT_UnlockRegister,
+    };
+    const gpio_pin_config_t gpioInputConfig = {kGPIO_DigitalInput, 0U};
+
+    PORT_SetPinConfig(PORT1, ADF4351_MUXOUT_PIN, &inputPinConfig);
+    PORT_SetPinConfig(PORT1, PLL_LOCK_PIN, &inputPinConfig);
+    GPIO_PinInit(ADF4351_MUXOUT_GPIO, ADF4351_MUXOUT_PIN, &gpioInputConfig);
+    GPIO_PinInit(PLL_LOCK_GPIO, PLL_LOCK_PIN, &gpioInputConfig);
 }
 
 int main(void)
 {
     BOARD_InitHardware();
+    ADF4351_InitStatusInputs();
 
     PRINTF("MCUX SDK version: %s\r\n", MCUXSDK_VERSION_FULL_STR);
     uint32_t srcClock_Hz;
@@ -85,7 +115,7 @@ int main(void)
     srcClock_Hz = LPSPI_MASTER_CLK_FREQ;
     LPSPI_MasterInit(EXAMPLE_LPSPI_MASTER_BASEADDR, &masterConfig, srcClock_Hz);
 
-    PRINTF("Programming ADF4351 for 1.500 GHz (26 MHz REFIN).\r\n");
+    PRINTF("Programming ADF4351 for 1.600 GHz (26 MHz REFIN).\r\n");
     PRINTF("Assumes PCS0 drives LE, positive phase-detector polarity, 2.5 mA charge pump, and +2 dBm RF output.\r\n");
 
     for (i = 0U; i < (uint32_t)(sizeof(adf4351InitSequence) / sizeof(adf4351InitSequence[0])); i++)
@@ -104,8 +134,23 @@ int main(void)
                (unsigned int)adf4351InitSequence[i].address, (unsigned long)adf4351InitSequence[i].value);
     }
 
-    PRINTF("Register writes completed; PLL lock is not verified by this example.\r\n");
+    PRINTF("Register writes completed. Monitoring MUXOUT on GPIO1_4 and PLL lock on GPIO1_5.\r\n");
+    uint32_t previousMuxout = GPIO_PinRead(ADF4351_MUXOUT_GPIO, ADF4351_MUXOUT_PIN);
+    uint32_t previousPllLock = GPIO_PinRead(PLL_LOCK_GPIO, PLL_LOCK_PIN);
+    PRINTF("MUXOUT=%u, PLL_LOCK=%u\r\n", (unsigned int)previousMuxout, (unsigned int)previousPllLock);
+
     while (1)
     {
+        uint32_t muxout = GPIO_PinRead(ADF4351_MUXOUT_GPIO, ADF4351_MUXOUT_PIN);
+        uint32_t pllLock = GPIO_PinRead(PLL_LOCK_GPIO, PLL_LOCK_PIN);
+
+        if ((muxout != previousMuxout) || (pllLock != previousPllLock))
+        {
+            PRINTF("MUXOUT=%u, PLL_LOCK=%u\r\n", (unsigned int)muxout, (unsigned int)pllLock);
+            previousMuxout = muxout;
+            previousPllLock = pllLock;
+        }
+
+        SDK_DelayAtLeastUs(10000U, SystemCoreClock);
     }
 }

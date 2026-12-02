@@ -8,11 +8,11 @@
       "name": "debug",
       "displayName": "debug",
       "generator": "Ninja",
-      "binaryDir": "${fileDir}//${presetName}",
+      "binaryDir": "${fileDir}/${presetName}",
       "cacheVariables": {
         "APP_DIR": {
-          "value": "${fileDir}",
-          "type": "PATH"
+          "type": "PATH",
+          "value": "${fileDir}"
         },
         "CMAKE_BUILD_TYPE": "debug",
         "CONFIG_TOOLCHAIN": "armgcc",
@@ -21,23 +21,18 @@
         "CMAKE_ARCHIVE_OUTPUT_DIRECTORY": "$env{binaryDir}",
         "WEST": "TRUE",
         "board": "frdmmcxn236",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "PrjRootDirPath": "${fileDir}//"
-      },
-      "inherits": [
-        "debug-env"
-      ],
-      "toolchainFile": "$env{SdkRootDirPath}/mcuxsdk/cmake/toolchain/armgcc.cmake"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
     },
     {
       "name": "release",
       "displayName": "release",
       "generator": "Ninja",
-      "binaryDir": "${fileDir}//${presetName}",
+      "binaryDir": "${fileDir}/${presetName}",
       "cacheVariables": {
         "APP_DIR": {
-          "value": "${fileDir}",
-          "type": "PATH"
+          "type": "PATH",
+          "value": "${fileDir}"
         },
         "CMAKE_BUILD_TYPE": "release",
         "CONFIG_TOOLCHAIN": "armgcc",
@@ -46,13 +41,8 @@
         "CMAKE_ARCHIVE_OUTPUT_DIRECTORY": "$env{binaryDir}",
         "WEST": "TRUE",
         "board": "frdmmcxn236",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "PrjRootDirPath": "${fileDir}//"
-      },
-      "inherits": [
-        "release-env"
-      ],
-      "toolchainFile": "$env{SdkRootDirPath}/mcuxsdk/cmake/toolchain/armgcc.cmake"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -66,8 +56,5 @@
       "displayName": "release",
       "configurePreset": "release"
     }
-  ],
-  "include": [
-    "mcux_include.json"
   ]
 }

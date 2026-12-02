@@ -1,6 +1,6 @@
 {
   "reference_hz": 26000000,
-  "output_hz": 1500000000,
+  "output_hz": 1600000000,
   "channel_spacing_hz": 2000000,
   "reference_counter": 1,
   "reference_doubler": false,
