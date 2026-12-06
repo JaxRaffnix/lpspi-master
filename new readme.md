@@ -1,5 +1,9 @@
 # FRDM-MCXN236 ADF4351 PLL Configuration
 
+## TODO
+
+TODO: should this project be independant of the ADF4351? i have moved the worgen.py to the parent project sdr-analog-frontend.
+
 ## Overview
 This application uses the FRDM-MCXN236 LPSPI3 peripheral to program an ADF4351 PLL. At startup it sends six 32-bit register words in the datasheet's required order, most-significant bit first.
 
